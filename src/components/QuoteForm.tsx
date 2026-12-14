@@ -2,9 +2,9 @@
 
 import {useEffect, useState, useTransition, type FormEvent, type ReactNode} from 'react';
 import {useLocale, useTranslations} from 'next-intl';
-import {submitInquiry} from '@/features/inquiry/actions';
 import {Button, cn} from './ui';
 import {products, categoryOrder, localizedName} from '@/content/products';
+import {site} from '@/content/site';
 
 const inputClass =
   'w-full rounded-[10px] border border-separator bg-surface px-3.5 py-2.5 text-[15px] text-ink outline-none transition-colors placeholder:text-tertiary focus:border-accent';
@@ -35,22 +35,60 @@ export function QuoteForm() {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
+
+    // Honeypot — bots that fill the hidden field get a silent success.
+    if (String(data.get('website') ?? '').trim() !== '') {
+      setStatus('success');
+      form.reset();
+      return;
+    }
+
+    const name = String(data.get('name') ?? '').trim();
+    const contact = String(data.get('contact') ?? '').trim();
+    const message = String(data.get('message') ?? '').trim();
+
+    if (!name || !contact || !message) {
+      setStatus('error');
+      return;
+    }
+
+    const company = String(data.get('company') ?? '').trim();
+    const country = String(data.get('country') ?? '').trim();
+    const selectedProduct = String(data.get('product') ?? '').trim();
+    const quantity = String(data.get('quantity') ?? '').trim();
+
     setStatus('idle');
 
     startTransition(async () => {
-      const result = await submitInquiry({
-        name: String(data.get('name') ?? ''),
-        company: String(data.get('company') ?? ''),
-        contact: String(data.get('contact') ?? ''),
-        country: String(data.get('country') ?? ''),
-        product: String(data.get('product') ?? ''),
-        quantity: String(data.get('quantity') ?? ''),
-        message: String(data.get('message') ?? ''),
-        website: String(data.get('website') ?? ''),
-        locale
-      });
-      setStatus(result.ok ? 'success' : 'error');
-      if (result.ok) form.reset();
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(site.email)}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: `[NORVERA Inquiry] ${name}${company ? ` · ${company}` : ''}`,
+            _cc: site.secondaryEmail,
+            _template: 'table',
+            name,
+            contact,
+            company: company || '-',
+            country: country || '-',
+            product: selectedProduct || '-',
+            quantity: quantity || '-',
+            locale,
+            message
+          })
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        setStatus('success');
+        form.reset();
+        setProduct('');
+      } catch {
+        setStatus('error');
+      }
     });
   }
 

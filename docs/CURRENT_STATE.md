@@ -48,7 +48,11 @@
 
 - [ ] SEO：`sitemap.xml`、`robots`、Organization/Product/BreadcrumbList 结构化数据、页面级 `generateMetadata`（含 hreflang）
 - [ ] 分析：Yandex Metrica + GA4，询盘提交成功事件埋点
-- 询盘通知接真实通道：已接入 Resend 邮件通道（默认收件箱 `liuzixuitalia@163.com`，需在 `.env` 配置 `RESEND_API_KEY`）及 `.env.example`；`site.ts` 默认邮箱已更新为 `liuzixuitalia@163.com`。
+- **GitHub Pages 静态导出就绪**：
+  - `next.config.ts` 已配置 `output: 'export'`、`trailingSlash: true`、`images.unoptimized: true` 与 `NEXT_PUBLIC_BASE_PATH` 子路径支持。
+  - `src/app/page.tsx` 已实现根路径向 `/ru/` 静态跳转；`QuoteForm.tsx` 已改为纯前端 FormSubmit 直发 `liuzixuitalia@163.com`（兼容静态托管）。
+  - `package.json` 已添加 `pnpm export:pages` 脚本（构建并输出到 `docs/` + 生成 `docs/.nojekyll`），待本机终端执行打包并 `git push`。
+- 询盘通知接真实通道：已接入 FormSubmit 纯前端直发（主收件箱 `liuzixuitalia@163.com`，抄送 `yejiamarcus@gmail.com`）与 Resend 邮件通道；`site.ts` 已更新双邮箱与 WhatsApp（`+86 137 1652 6272`）。
 - 品牌 Logo：`public/images/brand/norvera-logo.jpg` 已生成并归档。
 - [ ] 产品详情补充规格/包装/MOQ 文案与真实产品图（当前为占位）
 - [ ] 博客/法务页（隐私/条款/Cookie；顾俄 152-ФЗ 与 GDPR）

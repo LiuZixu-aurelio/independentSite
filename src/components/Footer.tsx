@@ -62,17 +62,22 @@ export function Footer() {
               <li>
                 <a href={`mailto:${site.email}`} className="hover:text-ink">{site.email}</a>
               </li>
-              {site.telegram && (
+              {site.secondaryEmail && (
                 <li>
-                  <a href={site.telegram} className="hover:text-ink" target="_blank" rel="noreferrer">
-                    {tk('channels.telegram')}
-                  </a>
+                  <a href={`mailto:${site.secondaryEmail}`} className="hover:text-ink">{site.secondaryEmail}</a>
                 </li>
               )}
               {site.whatsapp && (
                 <li>
                   <a href={site.whatsapp} className="hover:text-ink" target="_blank" rel="noreferrer">
-                    {tk('channels.whatsapp')}
+                    {tk('channels.whatsapp')}: {site.whatsappDisplay}
+                  </a>
+                </li>
+              )}
+              {site.telegram && (
+                <li>
+                  <a href={site.telegram} className="hover:text-ink" target="_blank" rel="noreferrer">
+                    {tk('channels.telegram')}
                   </a>
                 </li>
               )}

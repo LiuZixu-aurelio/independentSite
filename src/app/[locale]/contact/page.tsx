@@ -14,8 +14,13 @@ export default async function ContactPage({
 
   const channels = [
     {label: t('channels.email'), value: site.email, href: `mailto:${site.email}`},
-    ...(site.telegram ? [{label: t('channels.telegram'), value: 'Telegram', href: site.telegram}] : []),
-    ...(site.whatsapp ? [{label: t('channels.whatsapp'), value: 'WhatsApp', href: site.whatsapp}] : [])
+    ...(site.secondaryEmail
+      ? [{label: t('channels.email'), value: site.secondaryEmail, href: `mailto:${site.secondaryEmail}`}]
+      : []),
+    ...(site.whatsapp
+      ? [{label: t('channels.whatsapp'), value: site.whatsappDisplay, href: site.whatsapp}]
+      : []),
+    ...(site.telegram ? [{label: t('channels.telegram'), value: 'Telegram', href: site.telegram}] : [])
   ];
 
   return (
@@ -30,7 +35,7 @@ export default async function ContactPage({
 
       <div className="mt-12 grid gap-4 md:grid-cols-3">
         {channels.map((c) => (
-          <a key={c.label} href={c.href} target="_blank" rel="noreferrer" className="block">
+          <a key={c.href} href={c.href} target="_blank" rel="noreferrer" className="block">
             <Card className="h-full transition-colors hover:bg-subtle/60">
               <div className="text-[13px] font-medium text-muted">{c.label}</div>
               <div className="mt-2 text-[16px] font-semibold break-all">{c.value}</div>

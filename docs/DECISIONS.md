@@ -119,3 +119,14 @@
 - **理由**：代工与定制是核心差异化与利润来源；国内零售价会误导海外 B2B 客户并泄露定价策略。
 - **影响**：产品页不显示价格，仅留「获取报价」入口；新增 OEM/批量定制服务页与代工品牌墙；报价口径需业务确认。
 
+## ADR-008: 支持 GitHub Pages 静态导出与纯前端询盘直发
+
+- **日期**：2026-12-14
+- **状态**：已采纳
+- **背景**：项目需部署至 GitHub Pages（`main` 分支 `/docs` 目录，仓库子路径 `/independentSite`），该托管环境无 Node.js 运行时，无法执行 Next.js Server Action 与图片实时优化服务。
+- **决策**：
+  - `next.config.ts` 启用 `output: 'export'`、`trailingSlash: true`、`images: { unoptimized: true }`，并通过 `NEXT_PUBLIC_BASE_PATH` 支持子路径部署。
+  - 新增 `src/app/page.tsx` 实现根路径向 `/ru/` 的静态自动跳转；新增 `export:pages` 脚本将 `out/` 导出至 `docs/` 并生成 `docs/.nojekyll`。
+  - `QuoteForm` 改用纯前端 `fetch` 提交至 FormSubmit（`liuzixuitalia@163.com`），替代仅服务端可用的 Server Action。
+- **影响**：站点可零后端成本托管于 GitHub Pages；首次收到询盘需在 `liuzixuitalia@163.com` 中点击 FormSubmit 激活确认邮件。
+
