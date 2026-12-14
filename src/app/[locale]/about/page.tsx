@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {Eyebrow, Card} from '@/components/ui';
+import {assetPath} from '@/lib/asset-path';
 
 type Stat = {value: string; label: string};
 type Capability = {title: string; desc: string};
@@ -70,7 +71,7 @@ export default async function AboutPage({
               className="relative aspect-[4/3] overflow-hidden rounded-[18px] border border-separator bg-surface shadow-card"
             >
               <Image
-                src={src}
+                src={assetPath(src)}
                 alt={`${t('galleryTitle')} ${idx + 1}`}
                 fill
                 sizes="(max-width: 640px) 100vw, 560px"

@@ -4,7 +4,7 @@
 6:I[64905,["$4"],"default"]
 d:"/independentSite/_next/static/chunks/1p0hqkryb9jpm.js"
 e:"/independentSite/_next/static/chunks/1ijngms319qey.js"
-f:"/independentSite/_next/static/chunks/1di1501hjqjym.js"
+f:"/independentSite/_next/static/chunks/0etk17w8vcikr.js"
 10:I[87536,["$d","$e","$f"],"default"]
 11:I[81323,["$d","$e","$f"],"ProductGallery"]
 1a:"ViewportBoundary"
@@ -20,14 +20,14 @@ c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$",
 a:[["children",{"s":{"n":"slug","t":"d","k":"multi-purpose-cleaner","s":[]},"h":96,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
 2:[["children",{"s":"products","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
 1:[["children",{"s":{"n":"locale","t":"d","k":"kk","s":[]},"h":48,"c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"NORVERA — Таза формулалар · OEM/ODM зауыты"}],["$","meta","1",{"name":"description","content":"Кір жуғыш гельдер, үй тазалау құралдары және жеке күтім құралдары — көтерме саудагерлер, желілер және private label брендтері үшін. EAC сәйкестігі, икемді MOQ және бір көзден ірі көлемді кастомизация."}],["$","link","2",{"rel":"alternate","hrefLang":"ru","href":"/ru"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"/en"}],["$","link","4",{"rel":"alternate","hrefLang":"kk","href":"/kk"}],["$","link","5",{"rel":"icon","href":"/independentSite/icon.svg?icon.3jb3xndfa_ag-.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","6",{}]]}]}],null]}],null]}],"p":"$@20","v":null,"s":"$9"}},"u":"$@21","b":"PPUg6l80ZrYgaPebdpzN-"}
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"NORVERA — Таза формулалар · OEM/ODM зауыты"}],["$","meta","1",{"name":"description","content":"Кір жуғыш гельдер, үй тазалау құралдары және жеке күтім құралдары — көтерме саудагерлер, желілер және private label брендтері үшін. EAC сәйкестігі, икемді MOQ және бір көзден ірі көлемді кастомизация."}],["$","link","2",{"rel":"alternate","hrefLang":"ru","href":"/ru"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"/en"}],["$","link","4",{"rel":"alternate","hrefLang":"kk","href":"/kk"}],["$","link","5",{"rel":"icon","href":"/independentSite/icon.svg?icon.3jb3xndfa_ag-.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","6",{}]]}]}],null]}],null]}],"p":"$@20","v":null,"s":"$9"}},"u":"$@21","b":"kbIKlhwWrTpAoCEMedltk"}
 22:I[84162,["$4"],"OutletBoundary"]
 12:["$","dd",null,{"className":"text-right font-medium","children":"Тяньцзинь, Қытай (зауыт)"}]
 13:["$","div",null,{"className":"flex items-center justify-between gap-4","children":[["$","dt",null,{"className":"text-muted","children":"MOQ"}],["$","dd",null,{"className":"text-right font-medium","children":"Сұраныс бойынша (EXW / FOB)"}]]}]
 14:["$","div",null,{"className":"flex items-center justify-between gap-4","children":[["$","dt",null,{"className":"text-muted","children":"OEM қолжетімді"}],["$","dd",null,{"className":"text-right font-medium","children":"✓"}]]}]
 15:["$","p",null,{"className":"mt-5 border-t border-separator pt-4 text-[12px] text-tertiary","children":"Бағалар тапсырыс бойынша есептеледі — бөлшек бағалар жарияланбайды."}]
 16:["$","div",null,{"className":"mt-8","children":["$","$L10",null,{"href":"/kk/quote?product=multi-purpose-cleaner","localeCookie":"$c:0:1:d:r:props:children:0:props:children:0:props:localeCookie","className":"inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full text-[15px] font-medium transition-colors duration-200 select-none bg-accent text-white hover:bg-accent-hover shadow-sm","children":"Баға сұрау"}]}]
-17:["$","script","script-0",{"src":"/independentSite/_next/static/chunks/1di1501hjqjym.js","async":true}]
+17:["$","script","script-0",{"src":"/independentSite/_next/static/chunks/0etk17w8vcikr.js","async":true}]
 18:["$","$L22",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@23"}]}]
 21:true
 9:300

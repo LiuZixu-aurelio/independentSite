@@ -3,6 +3,7 @@
 import {useState} from 'react';
 import Image from 'next/image';
 import {cn} from '@/components/ui';
+import {assetPath} from '@/lib/asset-path';
 
 export function ProductGallery({
   images,
@@ -29,7 +30,7 @@ export function ProductGallery({
     <div className="space-y-3">
       <div className="relative aspect-square overflow-hidden rounded-[18px] border border-separator bg-surface shadow-card">
         <Image
-          src={current}
+          src={assetPath(current)}
           alt={alt}
           fill
           sizes="(max-width: 768px) 100vw, 480px"
@@ -53,7 +54,7 @@ export function ProductGallery({
               aria-label={`${alt} (${idx + 1})`}
             >
               <Image
-                src={src}
+                src={assetPath(src)}
                 alt={`${alt} ${idx + 1}`}
                 fill
                 sizes="120px"

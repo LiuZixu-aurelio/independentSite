@@ -3,6 +3,7 @@ import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
 import {ButtonLink, Eyebrow, Badge} from '@/components/ui';
 import {categoryOrder, productsByCategory, localizedName} from '@/content/products';
+import {assetPath} from '@/lib/asset-path';
 import type {Locale} from '@/i18n/routing';
 
 export default async function ProductsPage({
@@ -52,7 +53,7 @@ export default async function ProductsPage({
                     >
                       {cover ? (
                         <Image
-                          src={cover}
+                          src={assetPath(cover)}
                           alt={name}
                           fill
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

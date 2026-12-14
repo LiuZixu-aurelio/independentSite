@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {ButtonLink, Eyebrow, Card} from '@/components/ui';
+import {assetPath} from '@/lib/asset-path';
 
 type CertItem = {title: string; desc: string};
 
@@ -45,7 +46,7 @@ export default async function CertificationsPage({
         </p>
         <div className="mt-6 max-w-2xl overflow-hidden rounded-[18px] border border-separator bg-surface shadow-card">
           <Image
-            src="/images/certifications/honors.jpg"
+            src={assetPath('/images/certifications/honors.jpg')}
             alt={t('honorsTitle')}
             width={888}
             height={1920}

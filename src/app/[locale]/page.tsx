@@ -4,6 +4,7 @@ import {Link} from '@/i18n/navigation';
 import {ButtonLink, Eyebrow, Card} from '@/components/ui';
 import {brands} from '@/content/brands';
 import {categoryOrder, productsByCategory, localizedName} from '@/content/products';
+import {assetPath} from '@/lib/asset-path';
 
 type Stat = {value: string; label: string};
 type ValueItem = {title: string; desc: string};
@@ -48,7 +49,7 @@ export default async function HomePage({
 
             <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] border border-separator bg-surface shadow-card">
               <Image
-                src="/images/factory/aerial-01.jpg"
+                src={assetPath('/images/factory/aerial-01.jpg')}
                 alt={t('hero.eyebrow')}
                 fill
                 sizes="(max-width: 1024px) 100vw, 520px"

@@ -4,7 +4,7 @@
 6:I[64905,["$4"],"default"]
 d:"/independentSite/_next/static/chunks/1p0hqkryb9jpm.js"
 e:"/independentSite/_next/static/chunks/1ijngms319qey.js"
-f:"/independentSite/_next/static/chunks/1di1501hjqjym.js"
+f:"/independentSite/_next/static/chunks/0etk17w8vcikr.js"
 10:I[87536,["$d","$e","$f"],"default"]
 11:I[81323,["$d","$e","$f"],"ProductGallery"]
 1c:"ViewportBoundary"
@@ -20,7 +20,7 @@ c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$",
 a:[["children",{"s":{"n":"slug","t":"d","k":"multi-purpose-cleaner","s":[]},"h":96,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
 2:[["children",{"s":"products","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
 1:[["children",{"s":{"n":"locale","t":"d","k":"ru","s":[]},"h":48,"c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"NORVERA — Чистые формулы · Завод OEM/ODM"}],["$","meta","1",{"name":"description","content":"Стиральные порошки и гели, средства для дома и средства личной гигиены — для оптовиков, сетей и private label. Соответствие EAC, гибкий MOQ и крупносерийная кастомизация из одного источника."}],["$","link","2",{"rel":"alternate","hrefLang":"ru","href":"/ru"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"/en"}],["$","link","4",{"rel":"alternate","hrefLang":"kk","href":"/kk"}],["$","link","5",{"rel":"icon","href":"/independentSite/icon.svg?icon.3jb3xndfa_ag-.svg","sizes":"any","type":"image/svg+xml"}],["$","$L21","6",{}]]}]}],null]}],null]}],"p":"$@22","v":null,"s":"$9"}},"u":"$@23","b":"PPUg6l80ZrYgaPebdpzN-"}
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"NORVERA — Чистые формулы · Завод OEM/ODM"}],["$","meta","1",{"name":"description","content":"Стиральные порошки и гели, средства для дома и средства личной гигиены — для оптовиков, сетей и private label. Соответствие EAC, гибкий MOQ и крупносерийная кастомизация из одного источника."}],["$","link","2",{"rel":"alternate","hrefLang":"ru","href":"/ru"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"/en"}],["$","link","4",{"rel":"alternate","hrefLang":"kk","href":"/kk"}],["$","link","5",{"rel":"icon","href":"/independentSite/icon.svg?icon.3jb3xndfa_ag-.svg","sizes":"any","type":"image/svg+xml"}],["$","$L21","6",{}]]}]}],null]}],null]}],"p":"$@22","v":null,"s":"$9"}},"u":"$@23","b":"kbIKlhwWrTpAoCEMedltk"}
 24:I[84162,["$4"],"OutletBoundary"]
 12:["$","dt",null,{"className":"text-muted","children":"Срок годности"}]
 13:["$","dd",null,{"className":"text-right font-medium","children":"36 мес."}]
@@ -29,7 +29,7 @@ a:[["children",{"s":{"n":"slug","t":"d","k":"multi-purpose-cleaner","s":[]},"h":
 16:["$","div",null,{"className":"flex items-center justify-between gap-4","children":[["$","dt",null,{"className":"text-muted","children":"Доступен OEM"}],["$","dd",null,{"className":"text-right font-medium","children":"✓"}]]}]
 17:["$","p",null,{"className":"mt-5 border-t border-separator pt-4 text-[12px] text-tertiary","children":"Цены рассчитываются индивидуально под заказ — розничные цены не публикуются."}]
 18:["$","div",null,{"className":"mt-8","children":["$","$L10",null,{"href":"/ru/quote?product=multi-purpose-cleaner","localeCookie":"$c:0:1:d:r:props:children:0:props:children:0:props:localeCookie","className":"inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full text-[15px] font-medium transition-colors duration-200 select-none bg-accent text-white hover:bg-accent-hover shadow-sm","children":"Запросить цену"}]}]
-19:["$","script","script-0",{"src":"/independentSite/_next/static/chunks/1di1501hjqjym.js","async":true}]
+19:["$","script","script-0",{"src":"/independentSite/_next/static/chunks/0etk17w8vcikr.js","async":true}]
 1a:["$","$L24",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
 23:true
 9:300
