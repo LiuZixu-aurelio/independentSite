@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "build:pages": "NEXT_PUBLIC_BASE_PATH=/independentSite next build",
-    "export:pages": "NEXT_PUBLIC_BASE_PATH=/independentSite next build && cp -R out/* docs/ && touch docs/.nojekyll",
+    "export:pages": "rm -rf docs && NEXT_PUBLIC_BASE_PATH=/independentSite next build && cp -R out docs && touch docs/.nojekyll && printf '<!doctype html><html><head><meta charset=\"utf-8\"><meta http-equiv=\"refresh\" content=\"0;url=/independentSite/ru/\"><script>location.replace(\"/independentSite/ru/\")</script></head><body>Redirecting to <a href=\"/independentSite/ru/\">/independentSite/ru/</a></body></html>\n' > docs/index.html",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit"

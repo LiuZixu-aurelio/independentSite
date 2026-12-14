@@ -1,5 +1,5 @@
 // Company / brand wall — OEM & partner brands (proper nouns).
-// Display requires authorization per docs/PRODUCT.md; shown as text until licensed logos are provided.
+// Display requires authorization per agent-docs/PRODUCT.md; shown as text until licensed logos are provided.
 export type Brand = {
   name: string;
 };

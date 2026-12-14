@@ -1,0 +1,30 @@
+3:"$Sreact.fragment"
+4:"/independentSite/_next/static/chunks/2f6obfz91d60p.js"
+5:I[2914,["$4"],"default"]
+6:I[64905,["$4"],"default"]
+b:"/independentSite/_next/static/chunks/1p0hqkryb9jpm.js"
+c:"/independentSite/_next/static/chunks/1ijngms319qey.js"
+d:"/independentSite/_next/static/chunks/21tr_h-tr7bzr.js"
+e:I[8352,["$b","$c","$d"],"Image"]
+f:I[87536,["$b","$c","$d"],"default"]
+10:I[84162,["$4"],"OutletBoundary"]
+11:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[84162,["$4"],"$14"]
+16:"MetadataBoundary"
+17:I[84162,["$4"],"$16"]
+18:I[57109,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","div",null,{"className":"container-x py-16 md:py-20","children":[["$","div",null,{"className":"max-w-3xl","children":[["$","span",null,{"className":"text-[13px] font-semibold uppercase tracking-[0.08em] text-accent","children":"Certifications & quality"}],["$","h1",null,{"className":"mt-3 text-[36px] font-semibold tracking-[-0.02em] md:text-[46px]","children":"Certifications & quality"}],["$","p",null,{"className":"mt-4 text-[16px] leading-7 text-muted","children":"Compliance is the key to the EAEU and Central Asia."}],["$","p",null,{"className":"mt-4 text-[15px] leading-7 text-muted","children":"Supplying Russia, Kazakhstan and other EAEU countries requires compliance with technical regulations (EAC / TR CU). We help prepare documents for your category."}]]}],["$","div",null,{"className":"mt-12 grid gap-4 md:grid-cols-3","children":[["$","div","EAC / TR CU",{"className":"rounded-[18px] bg-surface p-6 border border-separator shadow-card","children":[["$","h3",null,{"className":"text-[17px] font-semibold","children":"EAC / TR CU"}],["$","p",null,{"className":"mt-2 text-[14px] leading-6 text-muted","children":"Customs Union technical compliance, incl. TR CU 009/2011 (cosmetics) and TR CU 005/2011 (packaging)."}]]}],["$","div","SGR (state registration)",{"className":"rounded-[18px] bg-surface p-6 border border-separator shadow-card","children":[["$","h3",null,{"className":"text-[17px] font-semibold","children":"SGR (state registration)"}],["$","p",null,{"className":"mt-2 text-[14px] leading-6 text-muted","children":"State registration for certain product categories."}]]}],["$","div","ISO / SGS",{"className":"rounded-[18px] bg-surface p-6 border border-separator shadow-card","children":[["$","h3",null,{"className":"text-[17px] font-semibold","children":"ISO / SGS"}],["$","p",null,{"className":"mt-2 text-[14px] leading-6 text-muted","children":"Quality and safety confirmation on customer request."}]]}]]}],["$","section",null,{"className":"mt-14","children":[["$","h2",null,{"className":"text-[24px] font-semibold tracking-[-0.01em]","children":"Industry honors & recognition (China)"}],["$","p",null,{"className":"mt-2 max-w-2xl text-[14px] leading-6 text-muted","children":"Domestic quality awards and industry recognition of the manufacturing plant. Export EAC / TR CU compliance documents are prepared per shipment."}],["$","div",null,{"className":"mt-6 max-w-2xl overflow-hidden rounded-[18px] border border-separator bg-surface shadow-card","children":["$","$Le",null,{"src":"/images/certifications/honors.jpg","alt":"Industry honors & recognition (China)","width":888,"height":1920,"className":"h-auto w-full object-contain"}]}]]}],["$","p",null,{"className":"mt-8 rounded-[18px] border border-dashed border-separator bg-subtle/50 p-6 text-[13px] leading-6 text-tertiary","children":"Actual certificates and validity dates are published after confirmation and only with valid documents. We never show certificates we do not hold."}],["$","div",null,{"className":"mt-10","children":["$","$Lf",null,{"href":"/en/quote","localeCookie":{"name":"NEXT_LOCALE","sameSite":"lax"},"className":"inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full text-[15px] font-medium transition-colors duration-200 select-none bg-accent text-white hover:bg-accent-hover shadow-sm","children":"Get a quote"}]}]]}],[["$","script","script-0",{"src":"/independentSite/_next/static/chunks/21tr_h-tr7bzr.js","async":true}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":"$@13","v":null,"s":"$9"}}]]
+2:[["children",{"s":"certifications","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"locale","t":"d","k":"en","s":[]},"h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"NORVERA — Clean formulas · OEM/ODM Factory"}],["$","meta","1",{"name":"description","content":"Laundry detergents, household cleaners and personal care — made for wholesalers, chains and private-label brands. EAC compliance, flexible MOQ and bulk customization from a single source."}],["$","link","2",{"rel":"alternate","hrefLang":"ru","href":"/ru"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"/en"}],["$","link","4",{"rel":"alternate","hrefLang":"kk","href":"/kk"}],["$","link","5",{"rel":"icon","href":"/independentSite/icon.svg?icon.3jb3xndfa_ag-.svg","sizes":"any","type":"image/svg+xml"}],["$","$L18","6",{}]]}]}],null]}],null]}],"p":"$@19","v":null,"s":"$9"}},"u":"$@1a","b":"PPUg6l80ZrYgaPebdpzN-"}
+12:null
+1a:true
+9:300
+9:C
+7:"$undefined"
+19:"$undefined"
+13:"$undefined"

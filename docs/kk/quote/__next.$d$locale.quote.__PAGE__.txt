@@ -1,0 +1,29 @@
+3:"$Sreact.fragment"
+4:"/independentSite/_next/static/chunks/2f6obfz91d60p.js"
+5:I[2914,["$4"],"default"]
+6:I[64905,["$4"],"default"]
+b:"/independentSite/_next/static/chunks/1p0hqkryb9jpm.js"
+c:"/independentSite/_next/static/chunks/1ijngms319qey.js"
+d:"/independentSite/_next/static/chunks/3je9818w0ify9.js"
+e:I[55307,["$b","$c","$d"],"QuoteForm"]
+f:I[84162,["$4"],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[84162,["$4"],"$13"]
+15:"MetadataBoundary"
+16:I[84162,["$4"],"$15"]
+17:I[57109,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","div",null,{"className":"container-x py-16 md:py-20","children":[["$","div",null,{"className":"max-w-2xl","children":[["$","span",null,{"className":"text-[13px] font-semibold uppercase tracking-[0.08em] text-accent","children":"Баға сұрау"}],["$","h1",null,{"className":"mt-3 text-[36px] font-semibold tracking-[-0.02em] md:text-[46px]","children":"Баға сұрау"}],["$","p",null,{"className":"mt-4 text-[16px] leading-7 text-muted","children":"Тапсырмаңыз туралы айтып беріңіз — баға мен үлгілер жібереміз. Бағалар көлемге қарай жеке есептеледі."}]]}],["$","div",null,{"className":"mt-12 max-w-3xl","children":["$","div",null,{"className":"rounded-[18px] bg-surface p-6 border border-separator shadow-card","children":["$","$Le",null,{}]}]}]]}],[["$","script","script-0",{"src":"/independentSite/_next/static/chunks/3je9818w0ify9.js","async":true}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$9"}}]]
+2:[["children",{"s":"quote","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"locale","t":"d","k":"kk","s":[]},"h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"NORVERA — Таза формулалар · OEM/ODM зауыты"}],["$","meta","1",{"name":"description","content":"Кір жуғыш гельдер, үй тазалау құралдары және жеке күтім құралдары — көтерме саудагерлер, желілер және private label брендтері үшін. EAC сәйкестігі, икемді MOQ және бір көзден ірі көлемді кастомизация."}],["$","link","2",{"rel":"alternate","hrefLang":"ru","href":"/ru"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"/en"}],["$","link","4",{"rel":"alternate","hrefLang":"kk","href":"/kk"}],["$","link","5",{"rel":"icon","href":"/independentSite/icon.svg?icon.3jb3xndfa_ag-.svg","sizes":"any","type":"image/svg+xml"}],["$","$L17","6",{}]]}]}],null]}],null]}],"p":"$@18","v":null,"s":"$9"}},"u":"$@19","b":"PPUg6l80ZrYgaPebdpzN-"}
+11:null
+19:true
+9:300
+9:C
+7:"$undefined"
+18:"$undefined"
+12:"$undefined"
