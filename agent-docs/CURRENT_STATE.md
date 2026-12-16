@@ -3,7 +3,7 @@
 > **高频更新。** 每次任务开始读它恢复上下文，任务结束更新它。
 > 只反映「最新真实状态」，不保留历史（历史决策去 `DECISIONS.md`）。
 
-**最后更新**：2026-12-14
+**最后更新**：2026-12-16
 
 ---
 
@@ -48,6 +48,11 @@
 
 - [ ] SEO：`sitemap.xml`、`robots`、Organization/Product/BreadcrumbList 结构化数据、页面级 `generateMetadata`（含 hreflang）
 - [ ] 分析：Yandex Metrica + GA4，询盘提交成功事件埋点
+- **品牌与体验专业度升级**：
+  - 接入真实工厂实拍视频（`public/videos/factory/{workshop-01,workshop-02,logistics-01}.mp4`）至首页与关于工厂页，静音自动循环展示真实产线与装卸现场。
+  - AI 生成并接入 2 张 Apple 极简风格工业视觉图（`public/images/oem/oem-showcase.jpg` 空白定制包装矩阵、`public/images/factory/lab-rd.jpg` 研发实验室），补齐 OEM 页与关于工厂页视觉空白。
+  - 新增 `Reveal.tsx` 滚动渐入动效、首页极光背景与 `.glass` 工厂悬浮条、首页 4 款核心产品图文精选区、品牌墙无缝横向 Marquee 滚动条、全站右下角 `FloatingContact`（WhatsApp + 询盘快捷条）及产品详情页相关产品推荐。
+  - 补充 `public/robots.txt` 与 `layout.tsx` 的 `Organization` JSON-LD 结构化数据；所有图片/视频均走 `assetPath()` 兼容 GitHub Pages 子路径。
 - **GitHub Pages 静态导出就绪**：
   - `next.config.ts` 已配置 `output: 'export'`、`trailingSlash: true`、`images.unoptimized: true` 与 `NEXT_PUBLIC_BASE_PATH` 子路径支持。
   - `src/app/page.tsx` 已实现根路径向 `/ru/` 静态跳转；`QuoteForm.tsx` 已改为纯前端 FormSubmit 直发 `liuzixuitalia@163.com`（兼容静态托管）。

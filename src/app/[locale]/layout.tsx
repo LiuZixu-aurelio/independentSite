@@ -6,6 +6,8 @@ import {getMessages, getTranslations, setRequestLocale} from 'next-intl/server';
 import {routing} from '@/i18n/routing';
 import {Header} from '@/components/Header';
 import {Footer} from '@/components/Footer';
+import {FloatingContact} from '@/components/FloatingContact';
+import {site} from '@/content/site';
 import '../globals.css';
 
 export function generateStaticParams() {
@@ -45,13 +47,31 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const messages = await getMessages();
 
+  const orgJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'NORVERA',
+    description: 'Daily-chemical source factory & OEM/ODM partner for Russia and Central Asia.',
+    email: site.email,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Tianjin',
+      addressCountry: 'CN'
+    }
+  };
+
   return (
     <html lang={locale}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{__html: JSON.stringify(orgJsonLd)}}
+        />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Header />
           <main className="min-h-[60vh]">{children}</main>
           <Footer />
+          <FloatingContact />
         </NextIntlClientProvider>
       </body>
     </html>

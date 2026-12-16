@@ -81,6 +81,20 @@
       "title": "Ready to source from the factory?",
       "desc": "Tell us your products, quantities and target market — we'll reply with a quote and samples.",
       "button": "Get a quote"
+    },
+    "featured": {
+      "eyebrow": "Core lineup",
+      "title": "Ready-to-ship products & OEM bases",
+      "subtitle": "Real production samples from our Tianjin plant — available for wholesale supply or turnkey private label."
+    },
+    "factoryLive": {
+      "eyebrow": "Inside the plant",
+      "title": "Real production lines & direct factory dispatch",
+      "subtitle": "Full transparency from automated filling workshops to bulk loading on our factory campus.",
+      "workshopLabel": "Production & filling workshop",
+      "logisticsLabel": "Campus loading & dispatch",
+      "cta": "Explore the factory",
+      "heroBadge": "Tianjin · Direct Factory"
     }
   },
   "Products": {
@@ -97,6 +111,7 @@
     "originValue": "Tianjin, China (Factory)",
     "highlightsTitle": "Key features",
     "photoPending": "Photo coming soon",
+    "relatedTitle": "More products from our factory",
     "categories": {
       "laundry": {
         "name": "Laundry care",
@@ -132,7 +147,11 @@
       ]
     },
     "factoryNote": "Real photos of our factory campus and production facilities in Tianjin.",
-    "galleryTitle": "Factory campus & facilities"
+    "galleryTitle": "Factory campus & facilities",
+    "videoTitle": "Live workshop & dispatch footage",
+    "videoDesc": "Unedited short clips from our filling workshops and campus loading area.",
+    "labTitle": "R&D & formula quality control",
+    "labDesc": "In-house formulation testing built around plant-derived surfactants and EAEU market standards."
   },
   "Oem": {
     "title": "OEM / ODM & bulk customization",

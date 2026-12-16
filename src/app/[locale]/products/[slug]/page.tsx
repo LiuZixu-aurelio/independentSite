@@ -1,9 +1,12 @@
+import Image from 'next/image';
 import {notFound} from 'next/navigation';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
 import {ButtonLink, Eyebrow, Badge} from '@/components/ui';
 import {ProductGallery} from '@/components/ProductGallery';
+import {Reveal} from '@/components/Reveal';
 import {products, localizedName} from '@/content/products';
+import {assetPath} from '@/lib/asset-path';
 import type {Locale} from '@/i18n/routing';
 
 export function generateStaticParams() {
@@ -25,11 +28,12 @@ export default async function ProductDetailPage({
   const tp = await getTranslations('Products.categories');
   const loc = locale as Locale;
   const name = localizedName(product, locale);
-  const description = product.description?.[loc];
-  const highlights = product.highlights?.[loc];
-  const packSpec = product.packSpec?.[loc] ?? '—';
-  const shelfLife = product.shelfLife?.[loc] ?? '—';
-  const moq = product.moq?.[loc] ?? '—';
+  const description = product.description[loc];
+  const highlights = product.highlights[loc];
+  const packSpec = product.packSpec[loc];
+  const shelfLife = product.shelfLife[loc];
+  const moq = product.moq[loc];
+  const related = products.filter((p) => p.slug !== product.slug);
 
   return (
     <div className="container-x py-16 md:py-20">
@@ -41,13 +45,15 @@ export default async function ProductDetailPage({
       </Link>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[440px_1fr] lg:items-start">
-        <ProductGallery
-          images={product.images}
-          alt={name}
-          emptyLabel={t('photoPending')}
-        />
+        <Reveal>
+          <ProductGallery
+            images={product.images}
+            alt={name}
+            emptyLabel={t('photoPending')}
+          />
+        </Reveal>
 
-        <div>
+        <Reveal delay={100}>
           <Eyebrow>{tp(`${product.category}.name`)}</Eyebrow>
           <h1 className="mt-3 text-[32px] font-semibold tracking-[-0.02em] md:text-[42px]">
             {name}
@@ -58,10 +64,10 @@ export default async function ProductDetailPage({
           </div>
 
           <p className="mt-6 text-[15px] leading-7 text-muted">
-            {description ?? t('subtitle')}
+            {description}
           </p>
 
-          {highlights && highlights.length > 0 && (
+          {highlights.length > 0 && (
             <div className="mt-6">
               <h2 className="text-[14px] font-semibold uppercase tracking-[0.04em] text-ink">
                 {t('highlightsTitle')}
@@ -110,8 +116,48 @@ export default async function ProductDetailPage({
               {t('inquire')}
             </ButtonLink>
           </div>
-        </div>
+        </Reveal>
       </div>
+
+      {/* Related products */}
+      {related.length > 0 && (
+        <section className="mt-20 border-t border-separator pt-14">
+          <Reveal>
+            <h2 className="text-[22px] font-semibold tracking-[-0.01em]">
+              {t('relatedTitle')}
+            </h2>
+          </Reveal>
+          <div className="mt-6 grid gap-5 sm:grid-cols-3">
+            {related.map((p, idx) => {
+              const rName = localizedName(p, locale);
+              return (
+                <Reveal key={p.slug} delay={idx * 70}>
+                  <Link
+                    href={`/products/${p.slug}`}
+                    className="group flex flex-col overflow-hidden rounded-[18px] border border-separator bg-surface shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden bg-subtle/60">
+                      <Image
+                        src={assetPath(p.images[0])}
+                        alt={rName}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 33vw"
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                      />
+                    </div>
+                    <div className="p-4">
+                      <div className="text-[15px] font-semibold group-hover:text-accent">
+                        {rName}
+                      </div>
+                      <div className="mt-1 text-[12px] text-muted">{p.packSpec[loc]}</div>
+                    </div>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
