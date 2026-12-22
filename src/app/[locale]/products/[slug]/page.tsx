@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
@@ -11,6 +12,39 @@ import type {Locale} from '@/i18n/routing';
 
 export function generateStaticParams() {
   return products.map((p) => ({slug: p.slug}));
+}
+
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{locale: string; slug: string}>;
+}): Promise<Metadata> {
+  const {locale, slug} = await params;
+  const product = products.find((p) => p.slug === slug);
+  if (!product) return {};
+  const loc = locale as Locale;
+  const name = localizedName(product, locale);
+  const description = product.description[loc];
+  const image = assetPath(product.images[0]);
+
+  return {
+    title: name,
+    description,
+    alternates: {
+      canonical: `/${locale}/products/${slug}/`,
+      languages: {
+        ru: `/ru/products/${slug}/`,
+        en: `/en/products/${slug}/`,
+        kk: `/kk/products/${slug}/`,
+        'x-default': `/ru/products/${slug}/`
+      }
+    },
+    openGraph: {
+      title: name,
+      description,
+      images: [{url: image, alt: name}]
+    }
+  };
 }
 
 export default async function ProductDetailPage({
@@ -35,8 +69,35 @@ export default async function ProductDetailPage({
   const moq = product.moq[loc];
   const related = products.filter((p) => p.slug !== product.slug);
 
+  const productJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name,
+    description,
+    image: product.images.map((img) => assetPath(img)),
+    brand: {'@type': 'Brand', name: 'NORVERA'},
+    manufacturer: {'@type': 'Organization', name: 'NORVERA'}
+  };
+
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {'@type': 'ListItem', position: 1, name: t('title'), item: `/${locale}/products/`},
+      {'@type': 'ListItem', position: 2, name, item: `/${locale}/products/${slug}/`}
+    ]
+  };
+
   return (
     <div className="container-x py-16 md:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{__html: JSON.stringify(productJsonLd)}}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{__html: JSON.stringify(breadcrumbJsonLd)}}
+      />
       <Link
         href="/products"
         className="text-[13px] font-medium text-muted hover:text-ink"

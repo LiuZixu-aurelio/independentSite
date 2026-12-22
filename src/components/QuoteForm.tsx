@@ -6,6 +6,13 @@ import {Button, cn} from './ui';
 import {products, categoryOrder, localizedName} from '@/content/products';
 import {site} from '@/content/site';
 
+declare global {
+  interface Window {
+    ym?: (id: number, action: string, target: string) => void;
+    gtag?: (command: string, eventName: string, params?: Record<string, unknown>) => void;
+  }
+}
+
 const inputClass =
   'w-full rounded-[10px] border border-separator bg-surface px-3.5 py-2.5 text-[15px] text-ink outline-none transition-colors placeholder:text-tertiary focus:border-accent';
 
@@ -16,6 +23,20 @@ function Label({htmlFor, children, required}: {htmlFor: string; children: ReactN
       {required && <span className="text-danger"> *</span>}
     </label>
   );
+}
+
+function trackLeadConversion(product: string, locale: string) {
+  const ymId = Number(process.env.NEXT_PUBLIC_YANDEX_METRICA_ID);
+  if (ymId && typeof window.ym === 'function') {
+    window.ym(ymId, 'reachGoal', 'inquiry_submit');
+  }
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'generate_lead', {
+      event_category: 'inquiry',
+      product: product || 'general',
+      locale
+    });
+  }
 }
 
 export function QuoteForm() {
@@ -61,28 +82,56 @@ export function QuoteForm() {
 
     startTransition(async () => {
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(site.email)}`, {
+        // 1. Prefer Cloudflare Worker endpoint (/api/inquiry) for D1 storage & admin dashboard
+        let delivered = false;
+        const workerRes = await fetch('/api/inquiry', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json'
-          },
+          headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({
-            _subject: `[NORVERA Inquiry] ${name}${company ? ` · ${company}` : ''}`,
-            _cc: site.secondaryEmail,
-            _template: 'table',
             name,
             contact,
-            company: company || '-',
-            country: country || '-',
-            product: selectedProduct || '-',
-            quantity: quantity || '-',
+            company,
+            country,
+            product: selectedProduct,
+            quantity,
             locale,
             message
           })
-        });
+        }).catch(() => null);
 
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (workerRes && workerRes.ok) {
+          delivered = true;
+        }
+
+        // 2. Fallback to FormSubmit for pure-static hosting (e.g. GitHub Pages)
+        if (!delivered) {
+          const fallbackRes = await fetch(
+            `https://formsubmit.co/ajax/${encodeURIComponent(site.email)}`,
+            {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json'
+              },
+              body: JSON.stringify({
+                _subject: `[NORVERA Inquiry] ${name}${company ? ` · ${company}` : ''}`,
+                _cc: site.secondaryEmail,
+                _template: 'table',
+                name,
+                contact,
+                company: company || '-',
+                country: country || '-',
+                product: selectedProduct || '-',
+                quantity: quantity || '-',
+                locale,
+                message
+              })
+            }
+          );
+          if (!fallbackRes.ok) throw new Error(`HTTP ${fallbackRes.status}`);
+        }
+
+        trackLeadConversion(selectedProduct, locale);
         setStatus('success');
         form.reset();
         setProduct('');

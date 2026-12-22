@@ -39,7 +39,7 @@
 
 | 任务 | 进度 | 卡点 / 备注 |
 |---|---|---|
-| SEO / 分析 | 0% | 需接结构化数据、sitemap、Yandex Webmaster/Google Search Console、Yandex Metrica/GA4 |
+| SEO / 分析 | 90% | 代码层（sitemap/robots/JSON-LD/OG/hreflang/CF+Yandex+GA4）已就绪，待在后台填入统计 ID |
 | 真实素材/文案 | 80% | 已保留 4 个有图核心产品并去除 UI 中文；俄/哈语需母语审校 |
 
 ---
@@ -53,8 +53,10 @@
   - AI 生成并接入 2 张 Apple 极简风格工业视觉图（`public/images/oem/oem-showcase.jpg` 空白定制包装矩阵、`public/images/factory/lab-rd.jpg` 研发实验室），补齐 OEM 页与关于工厂页视觉空白。
   - 新增 `Reveal.tsx` 滚动渐入动效、首页极光背景与 `.glass` 工厂悬浮条、首页 4 款核心产品图文精选区、品牌墙无缝横向 Marquee 滚动条、全站右下角 `FloatingContact`（WhatsApp + 询盘快捷条）及产品详情页相关产品推荐。
   - 补充 `public/robots.txt` 与 `layout.tsx` 的 `Organization` JSON-LD 结构化数据；所有图片/视频均走 `assetPath()` 兼容 GitHub Pages 子路径。
-- **Cloudflare Workers / Pages 静态部署就绪**：
-  - 新增 `wrangler.jsonc`（声明 `assets.directory: "./out"`，避免 `wrangler deploy` 误触发 OpenNext 自动迁移报错）与 `public/_redirects`（根路径自动跳转 `/ru/`）。
+- **Cloudflare Workers 询盘管理后台 + 免费 SEO / 访问统计**：
+  - 新增 `worker/index.ts` 与 `worker/schema.sql`（免费 Cloudflare D1 存储），支持 `POST /api/inquiry` 与密码保护的 `/admin` 询盘管理页（查看/状态切换/删除/导出 CSV）；`QuoteForm.tsx` 优先调用 `/api/inquiry` 并保留纯静态 FormSubmit 自动回退。
+  - 新增 `src/components/Analytics.tsx`（按需支持 Cloudflare Web Analytics / Yandex Metrica / GA4 及询盘提交转化事件埋点）。
+  - 补齐 `public/sitemap.xml`、`public/robots.txt`、全局 OpenGraph/hreflang、以及产品详情页独立 `generateMetadata` 与 `Product`/`BreadcrumbList` JSON-LD。
 - **GitHub Pages 静态导出就绪**：
   - `next.config.ts` 已配置 `output: 'export'`、`trailingSlash: true`、`images.unoptimized: true` 与 `NEXT_PUBLIC_BASE_PATH` 子路径支持。
   - `src/app/page.tsx` 已实现根路径向 `/ru/` 静态跳转；`QuoteForm.tsx` 已改为纯前端 FormSubmit 直发 `liuzixuitalia@163.com`（兼容静态托管）。

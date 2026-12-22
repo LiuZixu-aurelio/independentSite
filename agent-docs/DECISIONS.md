@@ -138,3 +138,14 @@
 - **决策**：将原有项目文档迁至 `agent-docs/`，同步更新 `AGENTS.md` 索引路径；根目录 `docs/` 专用于存放 `pnpm export:pages` 生成的静态网站产物及 `.nojekyll`。
 - **影响**：每次执行 `pnpm export:pages` 可安全执行 `rm -rf docs` 并重新导出干净产物，不与任何开发文档冲突。
 
+## ADR-010: 采用 Cloudflare Workers + D1 实现免费询盘管理，接入免费 SEO 与多平台统计
+
+- **日期**：2026-12-22
+- **状态**：已采纳
+- **背景**：需要免费、可持续的联系表单后台管理（查看/状态跟进/导出 CSV），同时补齐面向俄罗斯与中亚的免费 SEO 和访问统计。
+- **决策**：
+  - 在 `worker/index.ts` 与 `wrangler.jsonc` 中启用 Worker + Static Assets 模式，提供 `POST /api/inquiry`（写入免费 Cloudflare D1 + 可选 Resend 邮件）与 Basic Auth 保护的 `/admin` 管理后台；前端 `QuoteForm` 优先提交 `/api/inquiry`，在纯静态环境（GitHub Pages）下自动回退至 FormSubmit。
+  - 新增 `public/sitemap.xml`、`public/robots.txt`、产品页独立 `generateMetadata` 与 `Product`/`BreadcrumbList` JSON-LD。
+  - 新增 `src/components/Analytics.tsx`，按需加载 Cloudflare Web Analytics、Yandex Metrica（含询盘目标事件 `inquiry_submit`）与 GA4（含 `generate_lead`）。
+- **影响**：零月租即可获得完整询盘 CRM 雏形与俄/中亚双引擎 SEO/统计能力。
+
