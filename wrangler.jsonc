@@ -1,21 +1,32 @@
 {
-  "name": "independentsite",
-  "main": "./worker/index.ts",
-  "compatibility_date": "2026-12-17",
-  "assets": {
-    "directory": "./out",
-    "binding": "ASSETS",
-    "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/admin", "/admin/*"]
-  }
-  // Enable D1 inquiry storage after creating a free D1 database:
-  //   npx wrangler d1 create norvera-inquiries
-  // Then uncomment below and replace database_id:
-  // "d1_databases": [
-  //   {
-  //     "binding": "DB",
-  //     "database_name": "norvera-inquiries",
-  //     "database_id": "YOUR_D1_DATABASE_ID"
-  //   }
-  // ]
+	"name": "independentsite",
+	"main": "./worker/index.ts",
+	"compatibility_date": "2026-12-17",
+	"assets": {
+		"directory": "./out",
+		"binding": "ASSETS",
+		"not_found_handling": "404-page",
+		"run_worker_first": [
+			"/api/*",
+			"/admin",
+			"/admin/*"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "norvera_inquirie",
+			"database_name": "norvera-inquirie",
+			"database_id": "6cda575e-d316-492a-91bd-ab00c85b1f50"
+		}
+	]
+	// Enable D1 inquiry storage after creating a free D1 database:
+	//   npx wrangler d1 create norvera-inquiries
+	// Then uncomment below and replace database_id:
+	// "d1_databases": [
+	//   {
+	//     "binding": "DB",
+	//     "database_name": "norvera-inquiries",
+	//     "database_id": "YOUR_D1_DATABASE_ID"
+	//   }
+	// ]
 }
