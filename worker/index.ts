@@ -22,11 +22,37 @@ interface Fetcher {
 interface Env {
   ASSETS: Fetcher;
   DB?: D1Database;
+  norvera_inquirie?: D1Database;
   ADMIN_PASSWORD?: string;
   RESEND_API_KEY?: string;
   INQUIRY_TO_EMAIL?: string;
   INQUIRY_CC_EMAIL?: string;
   INQUIRY_FROM_EMAIL?: string;
+}
+
+function getDb(env: Env): D1Database | undefined {
+  return env.DB ?? env.norvera_inquirie;
+}
+
+async function ensureTable(db: D1Database): Promise<void> {
+  await db
+    .prepare(
+      `CREATE TABLE IF NOT EXISTS inquiries (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+        name TEXT NOT NULL,
+        company TEXT DEFAULT '',
+        contact TEXT NOT NULL,
+        country TEXT DEFAULT '',
+        product TEXT DEFAULT '',
+        quantity TEXT DEFAULT '',
+        locale TEXT DEFAULT 'ru',
+        message TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'new',
+        notes TEXT DEFAULT ''
+      )`
+    )
+    .run();
 }
 
 interface InquiryRow {
@@ -103,12 +129,15 @@ async function handleCreateInquiry(request: Request, env: Env): Promise<Response
   const quantity = String(body.quantity ?? '').trim();
   const locale = String(body.locale ?? 'ru').trim();
 
-  // 1. Persist to Cloudflare D1 if bound
-  if (env.DB) {
-    await env.DB.prepare(
-      `INSERT INTO inquiries (name, company, contact, country, product, quantity, locale, message)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
-    )
+  // 1. Persist to Cloudflare D1 if bound (auto-creates table on first run)
+  const db = getDb(env);
+  if (db) {
+    await ensureTable(db);
+    await db
+      .prepare(
+        `INSERT INTO inquiries (name, company, contact, country, product, quantity, locale, message)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+      )
       .bind(name, company, contact, country, product, quantity, locale, message)
       .run();
   }
@@ -152,7 +181,7 @@ async function handleCreateInquiry(request: Request, env: Env): Promise<Response
     }
   }
 
-  return json({ok: true, stored: Boolean(env.DB)});
+  return json({ok: true, stored: Boolean(db)});
 }
 
 function escapeCsv(val: unknown): string {
@@ -325,11 +354,13 @@ const worker = {
     // Protected admin API
     if (pathname === '/api/admin/inquiries' && request.method === 'GET') {
       if (!checkAdminAuth(request, env)) return unauthorized();
-      if (!env.DB) return json({ok: false, error: 'db_not_bound', inquiries: []}, 503);
+      const db = getDb(env);
+      if (!db) return json({ok: false, error: 'db_not_bound', inquiries: []}, 503);
 
-      const {results} = await env.DB.prepare(
-        'SELECT * FROM inquiries ORDER BY id DESC LIMIT 500'
-      ).all<InquiryRow>();
+      await ensureTable(db);
+      const {results} = await db
+        .prepare('SELECT * FROM inquiries ORDER BY id DESC LIMIT 500')
+        .all<InquiryRow>();
 
       if (url.searchParams.get('format') === 'csv') {
         const header = ['id', 'created_at', 'status', 'name', 'company', 'contact', 'country', 'product', 'quantity', 'locale', 'message'];
@@ -351,13 +382,14 @@ const worker = {
     const match = pathname.match(/^\/api\/admin\/inquiries\/(\d+)$/);
     if (match) {
       if (!checkAdminAuth(request, env)) return unauthorized();
-      if (!env.DB) return json({ok: false, error: 'db_not_bound'}, 503);
+      const db = getDb(env);
+      if (!db) return json({ok: false, error: 'db_not_bound'}, 503);
       const id = Number(match[1]);
 
       if (request.method === 'PATCH') {
         const body = (await request.json().catch(() => ({}))) as {status?: string; notes?: string};
         if (body.status && VALID_STATUSES.has(body.status)) {
-          await env.DB.prepare('UPDATE inquiries SET status = ? WHERE id = ?')
+          await db.prepare('UPDATE inquiries SET status = ? WHERE id = ?')
             .bind(body.status, id)
             .run();
         }
@@ -365,7 +397,7 @@ const worker = {
       }
 
       if (request.method === 'DELETE') {
-        await env.DB.prepare('DELETE FROM inquiries WHERE id = ?').bind(id).run();
+        await db.prepare('DELETE FROM inquiries WHERE id = ?').bind(id).run();
         return json({ok: true});
       }
     }
