@@ -28,25 +28,25 @@ export function Header() {
   return (
     <header className="glass sticky top-0 z-50">
       <div className="container-x flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5" aria-label={tc('brandName')}>
+        <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label={tc('brandName')}>
           <BrandMark />
-          <span className="leading-tight">
+          <span className="leading-tight whitespace-nowrap">
             <span className="block text-[15px] font-semibold tracking-[-0.01em]">
               {tc('brandName')}
             </span>
-            <span className="hidden text-[11px] text-muted sm:block">
+            <span className="hidden text-[11px] text-muted xl:block">
               {tc('brandTag')}
             </span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-0.5 lg:flex">
           {navItems.map((item) => (
             <Link
               key={item.key}
               href={item.href}
               className={cn(
-                'rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors',
+                'whitespace-nowrap rounded-full px-3 py-2 text-[14px] font-medium transition-colors',
                 isActive(item.href)
                   ? 'text-ink'
                   : 'text-muted hover:text-ink hover:bg-subtle'
@@ -57,11 +57,11 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <LanguageSwitcher />
           <ButtonLink
             href="/quote"
-            className="hidden h-9 px-4 text-[13px] sm:inline-flex"
+            className="hidden h-9 whitespace-nowrap px-4 text-[13px] sm:inline-flex"
           >
             {tc('getQuote')}
           </ButtonLink>

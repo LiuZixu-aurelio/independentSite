@@ -26,8 +26,8 @@ export default async function ContactPage({
   return (
     <div className="container-x py-16 md:py-20">
       <div className="max-w-2xl">
-        <Eyebrow>{t('title')}</Eyebrow>
-        <h1 className="mt-3 text-[36px] font-semibold tracking-[-0.02em] md:text-[46px]">
+        <Eyebrow>ALVA · DIRECT</Eyebrow>
+        <h1 className="mt-3 text-[34px] font-semibold leading-[1.15] tracking-[-0.02em] md:text-[44px]">
           {t('title')}
         </h1>
         <p className="mt-4 text-[16px] leading-7 text-muted">{t('subtitle')}</p>

@@ -114,7 +114,7 @@ export function QuoteForm() {
                 Accept: 'application/json'
               },
               body: JSON.stringify({
-                _subject: `[NORVERA Inquiry] ${name}${company ? ` · ${company}` : ''}`,
+                _subject: `[ALVA Inquiry] ${name}${company ? ` · ${company}` : ''}`,
                 _cc: site.secondaryEmail,
                 _template: 'table',
                 name,

@@ -22,8 +22,8 @@ export default async function OemPage({
     <div className="container-x py-16 md:py-20">
       <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
         <Reveal>
-          <Eyebrow>{t('title')}</Eyebrow>
-          <h1 className="mt-3 text-[36px] font-semibold tracking-[-0.02em] md:text-[46px]">
+          <Eyebrow>ALVA · OEM / ODM</Eyebrow>
+          <h1 className="mt-3 text-[34px] font-semibold leading-[1.15] tracking-[-0.02em] md:text-[44px]">
             {t('title')}
           </h1>
           <p className="mt-4 text-[16px] leading-7 text-muted">{t('subtitle')}</p>
@@ -79,7 +79,7 @@ export default async function OemPage({
           </div>
           <div className="overflow-hidden rounded-[18px] border border-separator bg-surface shadow-card">
             <Image
-              src={assetPath('/images/factory/lab-rd.jpg')}
+              src={assetPath('/images/factory/qc-lab.webp')}
               alt={t('customizable.title')}
               width={1600}
               height={900}

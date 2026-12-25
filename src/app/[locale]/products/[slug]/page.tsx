@@ -6,7 +6,7 @@ import {Link} from '@/i18n/navigation';
 import {ButtonLink, Eyebrow, Badge} from '@/components/ui';
 import {ProductGallery} from '@/components/ProductGallery';
 import {Reveal} from '@/components/Reveal';
-import {products, localizedName} from '@/content/products';
+import {products, localizedName, localizedImages} from '@/content/products';
 import {assetPath} from '@/lib/asset-path';
 import type {Locale} from '@/i18n/routing';
 
@@ -25,7 +25,7 @@ export async function generateMetadata({
   const loc = locale as Locale;
   const name = localizedName(product, locale);
   const description = product.description[loc];
-  const image = assetPath(product.images[0]);
+  const image = assetPath(localizedImages(product, locale)[0]);
 
   return {
     title: name,
@@ -36,7 +36,7 @@ export async function generateMetadata({
         ru: `/ru/products/${slug}/`,
         en: `/en/products/${slug}/`,
         kk: `/kk/products/${slug}/`,
-        'x-default': `/ru/products/${slug}/`
+        'x-default': `/en/products/${slug}/`
       }
     },
     openGraph: {
@@ -67,16 +67,17 @@ export default async function ProductDetailPage({
   const packSpec = product.packSpec[loc];
   const shelfLife = product.shelfLife[loc];
   const moq = product.moq[loc];
-  const related = products.filter((p) => p.slug !== product.slug);
+  const gallery = localizedImages(product, locale);
+  const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
 
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name,
     description,
-    image: product.images.map((img) => assetPath(img)),
-    brand: {'@type': 'Brand', name: 'NORVERA'},
-    manufacturer: {'@type': 'Organization', name: 'NORVERA'}
+    image: gallery.map((img) => assetPath(img)),
+    brand: {'@type': 'Brand', name: 'ALVA'},
+    manufacturer: {'@type': 'Organization', name: 'ALVA'}
   };
 
   const breadcrumbJsonLd = {
@@ -108,7 +109,7 @@ export default async function ProductDetailPage({
       <div className="mt-8 grid gap-10 lg:grid-cols-[440px_1fr] lg:items-start">
         <Reveal>
           <ProductGallery
-            images={product.images}
+            images={gallery}
             alt={name}
             emptyLabel={t('photoPending')}
           />
@@ -197,13 +198,13 @@ export default async function ProductDetailPage({
                     href={`/products/${p.slug}`}
                     className="group flex flex-col overflow-hidden rounded-[18px] border border-separator bg-surface shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden bg-subtle/60">
+                    <div className="relative aspect-[3/4] overflow-hidden bg-subtle/50">
                       <Image
-                        src={assetPath(p.images[0])}
+                        src={assetPath(localizedImages(p, locale)[0])}
                         alt={rName}
                         fill
                         sizes="(max-width: 640px) 100vw, 33vw"
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                        className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                       />
                     </div>
                     <div className="p-4">

@@ -3,7 +3,7 @@
 > **高频更新。** 每次任务开始读它恢复上下文，任务结束更新它。
 > 只反映「最新真实状态」，不保留历史（历史决策去 `DECISIONS.md`）。
 
-**最后更新**：2026-12-22
+**最后更新**：2026-12-25
 
 ---
 
@@ -53,6 +53,9 @@
   - AI 生成并接入 2 张 Apple 极简风格工业视觉图（`public/images/oem/oem-showcase.jpg` 空白定制包装矩阵、`public/images/factory/lab-rd.jpg` 研发实验室），补齐 OEM 页与关于工厂页视觉空白。
   - 新增 `Reveal.tsx` 滚动渐入动效、首页极光背景与 `.glass` 工厂悬浮条、首页 4 款核心产品图文精选区、品牌墙无缝横向 Marquee 滚动条、全站右下角 `FloatingContact`（WhatsApp + 询盘快捷条）及产品详情页相关产品推荐。
   - 补充 `public/robots.txt` 与 `layout.tsx` 的 `Organization` JSON-LD 结构化数据；所有图片/视频均走 `assetPath()` 兼容 GitHub Pages 子路径。
+- **ALVA 品牌与新版素材全面落地（2026-12-25）**：
+  - 依据 `material/alva_agent.md` 全面切换品牌为 **ALVA**（自有天津工厂 + 直连中国优质源头工厂网络、跨品类集采与混柜发运、严苛实验室品控），同步更新三语文案、JSON-LD、表单邮件标题及 Worker `/admin` 后台。
+  - 导入 44 张新版高清 `.webp` 素材：5 款产品（新增 `household-spray-cleaner`）支持**按语言切换俄语/英语专属产品图库**（`localizedImages`）；8 张真实厂区/灌装线/反应釜/实验室/仓储发运图替换首页与关于页；6 张独立高清荣誉证书替换认证页长拼图。
 - **Cloudflare Workers 询盘管理后台 + 免费 SEO / 访问统计**：
   - 新增 `worker/index.ts` 与 `worker/schema.sql`（免费 Cloudflare D1 存储），支持 `POST /api/inquiry` 与密码保护的 `/admin` 询盘管理页（查看/状态切换/删除/导出 CSV）；`QuoteForm.tsx` 优先调用 `/api/inquiry` 并保留纯静态 FormSubmit 自动回退。
   - 新增 `src/components/Analytics.tsx`（按需支持 Cloudflare Web Analytics / Yandex Metrica / GA4 及询盘提交转化事件埋点）。

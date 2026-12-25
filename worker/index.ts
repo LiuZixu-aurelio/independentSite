@@ -99,7 +99,7 @@ function checkAdminAuth(request: Request, env: Env): boolean {
 function unauthorized(): Response {
   return new Response('Authentication required', {
     status: 401,
-    headers: {'WWW-Authenticate': 'Basic realm="NORVERA Inquiry Admin"'}
+    headers: {'WWW-Authenticate': 'Basic realm="ALVA Inquiry Admin"'}
   });
 }
 
@@ -146,9 +146,9 @@ async function handleCreateInquiry(request: Request, env: Env): Promise<Response
   if (env.RESEND_API_KEY) {
     const to = env.INQUIRY_TO_EMAIL || 'liuzixuitalia@163.com';
     const cc = env.INQUIRY_CC_EMAIL || 'yejiamarcus@gmail.com';
-    const from = env.INQUIRY_FROM_EMAIL || 'NORVERA Inquiry <onboarding@resend.dev>';
+    const from = env.INQUIRY_FROM_EMAIL || 'ALVA Inquiry <onboarding@resend.dev>';
     const text = [
-      'New B2B Inquiry — NORVERA',
+      'New B2B Inquiry — ALVA',
       `Name: ${name}`,
       company ? `Company: ${company}` : '',
       `Contact: ${contact}`,
@@ -172,7 +172,7 @@ async function handleCreateInquiry(request: Request, env: Env): Promise<Response
           from,
           to: [to],
           cc: cc ? [cc] : undefined,
-          subject: `[NORVERA Inquiry] ${name}${company ? ` · ${company}` : ''}`,
+          subject: `[ALVA Inquiry] ${name}${company ? ` · ${company}` : ''}`,
           text
         })
       });
@@ -196,7 +196,7 @@ function renderAdminHtml(): string {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NORVERA · 询盘管理后台</title>
+  <title>ALVA · 询盘管理后台</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; background: #f5f5f7; color: #1d1d1f; }
@@ -227,7 +227,7 @@ function renderAdminHtml(): string {
 </head>
 <body>
   <header>
-    <h1><span class="dot"></span> NORVERA 询盘管理后台</h1>
+    <h1><span class="dot"></span> ALVA 询盘管理后台</h1>
     <div class="actions">
       <select id="filter">
         <option value="all">全部状态</option>
@@ -371,7 +371,7 @@ const worker = {
         return new Response('\uFEFF' + lines.join('\n'), {
           headers: {
             'content-type': 'text/csv; charset=utf-8',
-            'content-disposition': 'attachment; filename="norvera-inquiries.csv"'
+            'content-disposition': 'attachment; filename="alva-inquiries.csv"'
           }
         });
       }

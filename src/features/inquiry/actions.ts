@@ -31,7 +31,7 @@ export async function submitInquiry(input: InquiryInput): Promise<InquiryResult>
   }
 
   const lines = [
-    '📥 New inquiry — NORVERA',
+    '📥 New inquiry — ALVA',
     `Name: ${input.name}`,
     input.company ? `Company: ${input.company}` : '',
     `Contact: ${input.contact}`,
@@ -44,7 +44,7 @@ export async function submitInquiry(input: InquiryInput): Promise<InquiryResult>
 
   const toEmail = process.env.INQUIRY_TO_EMAIL ?? 'liuzixuitalia@163.com';
   const resendKey = process.env.RESEND_API_KEY;
-  const fromEmail = process.env.INQUIRY_FROM_EMAIL ?? 'NORVERA Inquiry <onboarding@resend.dev>';
+  const fromEmail = process.env.INQUIRY_FROM_EMAIL ?? 'ALVA Inquiry <onboarding@resend.dev>';
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
 
@@ -61,7 +61,7 @@ export async function submitInquiry(input: InquiryInput): Promise<InquiryResult>
         body: JSON.stringify({
           from: fromEmail,
           to: [toEmail],
-          subject: `[NORVERA Inquiry] ${input.name}${input.company ? ` · ${input.company}` : ''}`,
+          subject: `[ALVA Inquiry] ${input.name}${input.company ? ` · ${input.company}` : ''}`,
           text: lines.join('\n')
         })
       });

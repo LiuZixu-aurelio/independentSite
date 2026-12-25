@@ -10,6 +10,7 @@ const buttonBase =
 
 const buttonVariants = {
   primary: 'bg-accent text-white hover:bg-accent-hover shadow-sm',
+  soft: 'bg-accent/12 text-accent hover:bg-accent hover:text-white',
   secondary: 'bg-transparent text-ink border border-separator hover:bg-subtle',
   ghost: 'bg-transparent text-ink hover:bg-subtle'
 } as const;
@@ -55,7 +56,7 @@ export function Button({
 
 export function Badge({children}: {children: ReactNode}) {
   return (
-    <span className="inline-flex items-center rounded-full bg-subtle px-2.5 py-0.5 text-[12px] font-medium text-muted">
+    <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-subtle px-2.5 py-0.5 text-[12px] font-medium text-muted">
       {children}
     </span>
   );

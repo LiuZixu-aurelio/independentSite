@@ -1,7 +1,7 @@
 {
   "Common": {
-    "brandName": "NORVERA",
-    "brandTag": "Clean formulas · OEM/ODM Factory",
+    "brandName": "ALVA",
+    "brandTag": "Direct Factory · OEM/ODM",
     "getQuote": "Get a quote",
     "contactUs": "Contact us",
     "viewProducts": "View products",
@@ -18,39 +18,39 @@
   "Nav": {
     "home": "Home",
     "products": "Products",
-    "oem": "OEM / ODM",
+    "oem": "OEM/ODM",
     "about": "Factory",
     "certifications": "Certifications",
     "contact": "Contact"
   },
   "Home": {
     "hero": {
-      "eyebrow": "Factory-direct · EAC-ready · OEM / ODM",
-      "title": "Your daily-chemical factory for Russia & Central Asia",
-      "subtitle": "Laundry detergents, household cleaners and personal care — made for wholesalers, chains and private-label brands. EAC compliance, flexible MOQ and bulk customization from a single source.",
+      "eyebrow": "Tianjin Factory · EAC · OEM/ODM",
+      "title": "Daily chemicals direct from China's source factories",
+      "subtitle": "Our own Tianjin plant plus a vetted factory network. Wholesale, mixed containers, and turnkey OEM/ODM for Russia & Central Asia.",
       "ctaPrimary": "Get a quote",
-      "ctaSecondary": "Explore products",
+      "ctaSecondary": "Products",
       "stats": [
         { "value": "15+", "label": "Product lines" },
-        { "value": "10+", "label": "Brands manufactured for" },
-        { "value": "EAC", "label": "Compliance support" }
+        { "value": "10+", "label": "OEM brands" },
+        { "value": "EAC", "label": "EAEU support" }
       ]
     },
     "values": {
-      "title": "Why buyers trust us",
-      "subtitle": "We remove sourcing risk: factory transparency, certification readiness and flexible production.",
+      "title": "Why buyers choose ALVA",
+      "subtitle": "Factory EXW/FOB pricing, strict lab QC, and turnkey export delivery.",
       "items": [
         {
-          "title": "Source factory",
-          "desc": "Direct manufacturing — stable capacity, consistent quality and factory-level pricing."
+          "title": "Own factory + direct network",
+          "desc": "Core lines ship from our Tianjin plant; audited partner factories support extended categories and mixed containers."
         },
         {
-          "title": "EAC / TR CU ready",
-          "desc": "We support Eurasian compliance (EAC, TR CU 009/2011 and more) so goods clear customs smoothly."
+          "title": "Strict quality control",
+          "desc": "In-house lab batch retention and factory audits ensure bulk shipments always match approved samples."
         },
         {
-          "title": "OEM & bulk customization",
-          "desc": "Custom formula, fragrance, packaging and private label — from sample to full container."
+          "title": "Turnkey export & EAC",
+          "desc": "Formula R&D, private-label packaging, EAC / TR CU compliance prep, and container loading for EAEU."
         }
       ]
     },
@@ -128,9 +128,9 @@
     }
   },
   "About": {
-    "title": "About the factory",
-    "subtitle": "A full-cycle daily-chemical factory: formula, production, packaging and export readiness.",
-    "intro": "We manufacture daily chemicals in-house and work with both wholesale supply and private label. Our approach is production transparency and predictable quality for buyers in Russia and Central Asia.",
+    "title": "About ALVA & our factory",
+    "subtitle": "Own daily-chemical factory in Tianjin plus a vetted direct network of Chinese source factories.",
+    "intro": "ALVA combines full-cycle manufacturing at our own Tianjin plant with direct access to audited Chinese source factories for extended household categories and specialty packaging. We eliminate middleman markups, enforce strict batch QC, and deliver reliable wholesale and OEM/ODM shipments to Russia and Central Asia.",
     "stats": [
       { "value": "15+", "label": "Product lines" },
       { "value": "10+", "label": "Brands manufactured for" },
@@ -224,7 +224,7 @@
     }
   },
   "Footer": {
-    "tagline": "NORVERA — daily-chemical factory (Tianjin) for Russia & Central Asia. Clean formulas, OEM / ODM.",
+    "tagline": "ALVA — own daily-chemical factory (Tianjin) & direct source-factory network for Russia & Central Asia. Clean formulas, OEM / ODM.",
     "products": "Products",
     "company": "Company",
     "contactTitle": "Contact"

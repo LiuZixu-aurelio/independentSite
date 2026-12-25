@@ -28,11 +28,11 @@ export async function generateMetadata({
   const th = await getTranslations({locale, namespace: 'Home.hero'});
   const languages = {
     ...Object.fromEntries(routing.locales.map((l) => [l, `/${l}/`])),
-    'x-default': '/ru/'
+    'x-default': '/en/'
   };
   const title = `${tc('brandName')} — ${tc('brandTag')}`;
   const description = th('subtitle');
-  const ogImage = assetPath('/images/factory/aerial-01.jpg');
+  const ogImage = assetPath('/images/factory/campus.webp');
 
   return {
     metadataBase: new URL(siteUrl),
@@ -77,10 +77,10 @@ export default async function LocaleLayout({
   const orgJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'NORVERA',
+    name: 'ALVA',
     url: siteUrl,
-    logo: `${siteUrl}${assetPath('/images/brand/norvera-logo.jpg')}`,
-    description: 'Daily-chemical source factory & OEM/ODM partner for Russia and Central Asia.',
+    logo: `${siteUrl}${assetPath('/icon.svg')}`,
+    description: 'Own Tianjin daily-chemical factory & vetted China direct source-factory network for Russia and Central Asia.',
     email: site.email,
     address: {
       '@type': 'PostalAddress',

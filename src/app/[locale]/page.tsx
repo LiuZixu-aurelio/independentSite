@@ -4,7 +4,7 @@ import {Link} from '@/i18n/navigation';
 import {ButtonLink, Eyebrow, Card, Badge} from '@/components/ui';
 import {Reveal} from '@/components/Reveal';
 import {brands} from '@/content/brands';
-import {products, localizedName} from '@/content/products';
+import {products, localizedName, localizedImages} from '@/content/products';
 import {assetPath} from '@/lib/asset-path';
 import type {Locale} from '@/i18n/routing';
 
@@ -53,7 +53,7 @@ export default async function HomePage({
             <Reveal delay={120}>
               <div className="group relative aspect-[4/3] overflow-hidden rounded-[24px] border border-separator bg-surface shadow-lg">
                 <Image
-                  src={assetPath('/images/factory/aerial-01.jpg')}
+                  src={assetPath('/images/factory/campus.webp')}
                   alt={t('hero.eyebrow')}
                   fill
                   sizes="(max-width: 1024px) 100vw, 520px"
@@ -125,25 +125,26 @@ export default async function HomePage({
             </Reveal>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((p, idx) => {
               const name = localizedName(p, locale);
+              const cover = localizedImages(p, locale)[0];
               return (
                 <Reveal key={p.slug} delay={idx * 70}>
                   <article className="group flex h-full flex-col overflow-hidden rounded-[18px] border border-separator bg-surface shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
                     <Link
                       href={`/products/${p.slug}`}
-                      className="relative block aspect-[4/3] overflow-hidden bg-subtle/60"
+                      className="relative block aspect-[3/4] overflow-hidden bg-subtle/50"
                     >
                       <Image
-                        src={assetPath(p.images[0])}
+                        src={assetPath(cover)}
                         alt={name}
                         fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                       />
                     </Link>
-                    <div className="flex flex-1 flex-col p-4">
+                    <div className="flex flex-1 flex-col p-5">
                       <div className="flex items-start justify-between gap-2">
                         <h3 className="text-[15px] font-semibold leading-snug">
                           <Link href={`/products/${p.slug}`} className="hover:text-accent">
@@ -155,16 +156,17 @@ export default async function HomePage({
                       <p className="mt-2 text-[12px] leading-5 text-muted">
                         {p.packSpec[loc]}
                       </p>
-                      <div className="mt-auto flex items-center justify-between pt-4 text-[13px]">
-                        <Link
+                      <div className="mt-auto flex items-center justify-between gap-3 border-t border-separator/70 pt-4 text-[13px]">
+                        <ButtonLink
                           href={`/quote?product=${p.slug}`}
-                          className="font-medium text-accent hover:text-accent-hover"
+                          variant="soft"
+                          className="h-8 px-3.5 text-[13px]"
                         >
                           {tp('inquire')}
-                        </Link>
+                        </ButtonLink>
                         <Link
                           href={`/products/${p.slug}`}
-                          className="text-muted hover:text-ink"
+                          className="whitespace-nowrap font-medium text-muted transition-colors hover:text-ink"
                         >
                           {tp('details')} →
                         </Link>
@@ -200,7 +202,7 @@ export default async function HomePage({
             <div className="relative overflow-hidden rounded-[22px] border border-separator bg-ink shadow-card">
               <video
                 src={assetPath('/videos/factory/workshop-01.mp4')}
-                poster={assetPath('/images/factory/gate.jpg')}
+                poster={assetPath('/images/factory/filling-line.webp')}
                 autoPlay
                 loop
                 muted
@@ -216,7 +218,7 @@ export default async function HomePage({
             <div className="relative overflow-hidden rounded-[22px] border border-separator bg-ink shadow-card">
               <video
                 src={assetPath('/videos/factory/logistics-01.mp4')}
-                poster={assetPath('/images/factory/aerial-02.jpg')}
+                poster={assetPath('/images/factory/dispatch-forklift.webp')}
                 autoPlay
                 loop
                 muted
@@ -301,28 +303,27 @@ export default async function HomePage({
       {/* Final CTA */}
       <section className="container-x py-16">
         <Reveal>
-          <Card className="relative overflow-hidden bg-ink p-8 text-white md:p-12 [--color-separator:rgba(255,255,255,0.14)]">
+          <div className="relative overflow-hidden rounded-[24px] border border-white/10 bg-[#132222] p-8 text-white shadow-lg md:p-12">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-accent/35 blur-3xl"
+              className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-accent/40 blur-3xl"
             />
             <div className="relative max-w-2xl">
-              <h2 className="text-[28px] font-semibold tracking-[-0.02em] md:text-[36px]">
+              <h2 className="text-[28px] font-semibold tracking-[-0.02em] text-white md:text-[36px]">
                 {t('cta.title')}
               </h2>
-              <p className="mt-3 text-[15px] leading-7 text-white/75">{t('cta.desc')}</p>
+              <p className="mt-3 text-[15px] leading-7 text-white/80">{t('cta.desc')}</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <ButtonLink href="/quote">{t('cta.button')}</ButtonLink>
-                <ButtonLink
+                <Link
                   href="/contact"
-                  variant="secondary"
-                  className="border-white/25 text-white hover:bg-white/10"
+                  className="inline-flex h-11 items-center justify-center rounded-full border border-white/30 bg-white/10 px-6 text-[15px] font-medium text-white transition-colors hover:bg-white/20"
                 >
                   {tc('contactUs')}
-                </ButtonLink>
+                </Link>
               </div>
             </div>
-          </Card>
+          </div>
         </Reveal>
       </section>
     </>

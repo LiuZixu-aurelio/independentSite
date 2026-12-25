@@ -28,25 +28,25 @@ export function ProductGallery({
 
   return (
     <div className="space-y-3">
-      <div className="relative aspect-square overflow-hidden rounded-[18px] border border-separator bg-surface shadow-card">
+      <div className="relative aspect-[3/4] overflow-hidden rounded-[18px] border border-separator bg-subtle/40 shadow-card">
         <Image
           src={assetPath(current)}
           alt={alt}
           fill
           sizes="(max-width: 768px) 100vw, 480px"
-          className="object-cover"
+          className="object-contain"
           priority
         />
       </div>
       {images.length > 1 && (
-        <div className="grid grid-cols-4 gap-2.5">
+        <div className="grid grid-cols-3 gap-2.5">
           {images.map((src, idx) => (
             <button
               key={src}
               type="button"
               onClick={() => setActive(idx)}
               className={cn(
-                'relative aspect-square overflow-hidden rounded-[12px] border bg-surface transition-all',
+                'relative aspect-[3/4] overflow-hidden rounded-[12px] border bg-subtle/40 transition-all',
                 idx === active
                   ? 'border-accent ring-2 ring-accent/20'
                   : 'border-separator opacity-75 hover:opacity-100'
@@ -57,8 +57,8 @@ export function ProductGallery({
                 src={assetPath(src)}
                 alt={`${alt} ${idx + 1}`}
                 fill
-                sizes="120px"
-                className="object-cover"
+                sizes="140px"
+                className="object-contain"
               />
             </button>
           ))}

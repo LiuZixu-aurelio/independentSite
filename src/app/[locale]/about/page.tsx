@@ -8,16 +8,18 @@ type Stat = {value: string; label: string};
 type Capability = {title: string; desc: string};
 
 const factoryPhotos = [
-  '/images/factory/gate.jpg',
-  '/images/factory/aerial-01.jpg',
-  '/images/factory/aerial-02.jpg',
-  '/images/factory/aerial-04.jpg'
+  '/images/factory/campus.webp',
+  '/images/factory/filling-line.webp',
+  '/images/factory/mixing-tanks.webp',
+  '/images/factory/packing-line.webp',
+  '/images/factory/dispatch-forklift.webp',
+  '/images/factory/warehouse-ibc.webp'
 ];
 
 const factoryVideos = [
-  {src: '/videos/factory/workshop-01.mp4', poster: '/images/factory/gate.jpg'},
-  {src: '/videos/factory/workshop-02.mp4', poster: '/images/factory/aerial-01.jpg'},
-  {src: '/videos/factory/logistics-01.mp4', poster: '/images/factory/aerial-02.jpg'}
+  {src: '/videos/factory/workshop-01.mp4', poster: '/images/factory/filling-line.webp'},
+  {src: '/videos/factory/workshop-02.mp4', poster: '/images/factory/mixing-tanks.webp'},
+  {src: '/videos/factory/logistics-01.mp4', poster: '/images/factory/dispatch-forklift.webp'}
 ];
 
 export default async function AboutPage({
@@ -35,8 +37,8 @@ export default async function AboutPage({
   return (
     <div className="container-x py-16 md:py-20">
       <Reveal className="max-w-3xl">
-        <Eyebrow>{t('title')}</Eyebrow>
-        <h1 className="mt-3 text-[36px] font-semibold tracking-[-0.02em] md:text-[46px]">
+        <Eyebrow>ALVA · TIANJIN</Eyebrow>
+        <h1 className="mt-3 text-[34px] font-semibold leading-[1.15] tracking-[-0.02em] md:text-[44px]">
           {t('title')}
         </h1>
         <p className="mt-4 text-[16px] leading-7 text-muted">{t('subtitle')}</p>
@@ -63,7 +65,7 @@ export default async function AboutPage({
           </div>
           <div className="overflow-hidden rounded-[18px] border border-separator bg-surface shadow-card">
             <Image
-              src={assetPath('/images/factory/lab-rd.jpg')}
+              src={assetPath('/images/factory/qc-lab.webp')}
               alt={t('labTitle')}
               width={1600}
               height={900}
@@ -79,7 +81,7 @@ export default async function AboutPage({
             {t('capabilities.title')}
           </h2>
         </Reveal>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {capabilities.map((c, idx) => (
             <Reveal key={c.title} delay={idx * 70}>
               <Card className="h-full transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
@@ -125,7 +127,7 @@ export default async function AboutPage({
           </h2>
           <p className="mt-2 text-[14px] text-muted">{t('factoryNote')}</p>
         </Reveal>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {factoryPhotos.map((src, idx) => (
             <Reveal key={src} delay={idx * 70}>
               <div className="group relative aspect-[4/3] overflow-hidden rounded-[18px] border border-separator bg-surface shadow-card">
